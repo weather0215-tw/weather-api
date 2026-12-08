@@ -1,0 +1,19 @@
+node_modules/
+.pnpm-store/
+
+# Wrangler local state and secrets
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+
+# Generated local artifacts
+artifacts/
+coverage/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

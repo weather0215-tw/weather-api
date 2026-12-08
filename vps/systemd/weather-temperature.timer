@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the weather temperature fetch and compute every 10 minutes
+
+[Timer]
+OnCalendar=*:0/10
+RandomizedDelaySec=30
+Persistent=true
+AccuracySec=1s
+Unit=weather-temperature.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local `wrangler dev`.
+# Never commit .dev.vars.
+CWA_API_KEY=
+MOENV_API_KEY=
+INGEST_TOKEN=local-dev-token
+INGEST_MODE=cron

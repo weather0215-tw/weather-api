@@ -1,0 +1,54 @@
+{
+  "source": "test",
+  "fetchedAt": "2026-12-08T04:00:00.000Z",
+  "automatic": {
+    "records": {
+      "Station": [
+        {
+          "StationId": "TEST01",
+          "StationName": "測試站一",
+          "GeoInfo": {
+            "CountyName": "臺中市",
+            "TownName": "北區",
+            "Coordinates": [
+              { "StationLatitude": 24.15, "StationLongitude": 120.68 }
+            ]
+          },
+          "ObsTime": { "DateTime": "2026-12-08T12:00:00+08:00" },
+          "WeatherElement": {
+            "AirTemperature": 25,
+            "RelativeHumidity": 70,
+            "WindSpeed": 2.5,
+            "WindDirection": 180,
+            "Now": { "Weather": "多雲", "Precipitation": 0 }
+          }
+        },
+        {
+          "StationId": "TEST02",
+          "StationName": "測試站二",
+          "GeoInfo": {
+            "CountyName": "臺北市",
+            "TownName": "大安區",
+            "Coordinates": [
+              { "StationLatitude": 25.03, "StationLongitude": 121.56 }
+            ]
+          },
+          "ObsTime": { "DateTime": "2026-12-08T12:00:00+08:00" },
+          "WeatherElement": {
+            "AirTemperature": 23,
+            "RelativeHumidity": 75,
+            "WindSpeed": 1.8,
+            "WindDirection": 90,
+            "Now": { "Weather": "陰", "Precipitation": 0 }
+          }
+        }
+      ]
+    }
+  },
+  "bureau": null,
+  "sun": null,
+  "hourly": {},
+  "weekly": {},
+  "air": null,
+  "warnings": ["test fixture"]
+}

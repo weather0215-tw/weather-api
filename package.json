@@ -1,0 +1,26 @@
+{
+  "name": "weather-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Weather API and ingestion workers for the Taiwan Weather app",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@11.28.6",
+  "scripts": {
+    "dev:cwa": "wrangler dev --config wrangler.cwa.jsonc",
+    "dev:temperature": "wrangler dev --config wrangler.temperature.jsonc",
+    "test:cron:cwa": "wrangler dev --config wrangler.cwa.jsonc --test-scheduled",
+    "test:cron:temperature": "wrangler dev --config wrangler.temperature.jsonc --test-scheduled",
+    "deploy:cwa": "wrangler deploy --config wrangler.cwa.jsonc",
+    "deploy:temperature": "wrangler deploy --config wrangler.temperature.jsonc",
+    "deploy": "pnpm deploy:cwa && pnpm deploy:temperature",
+    "dry-run": "wrangler deploy --dry-run --config wrangler.cwa.jsonc && wrangler deploy --dry-run --config wrangler.temperature.jsonc",
+    "generate:realtime": "node scripts/generate-realtime-weather.mjs",
+    "generate:temperature": "node scripts/generate-temperature-map.mjs",
+    "check": "node --check src/cwa-weather-worker.mjs && node --check src/weather-temperature-worker.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.132.0"
+  }
+}

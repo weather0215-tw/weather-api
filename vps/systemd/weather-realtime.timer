@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the weather realtime fetch every 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+RandomizedDelaySec=30
+Persistent=true
+AccuracySec=1s
+Unit=weather-realtime.service
+
+[Install]
+WantedBy=timers.target

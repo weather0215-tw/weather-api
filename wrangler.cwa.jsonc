@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // name 必須與既有 Dashboard worker 同名，才能接管同一個 script、維持用戶端 URL 不變。
+  // 目前對應 damp-term-b600.weather0215.workers.dev。
+  "name": "damp-term-b600",
+  "main": "src/cwa-weather-worker.mjs",
+  "compatibility_date": "2026-08-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "kv_namespaces": [
+    {
+      "binding": "WEATHER_REALTIME_KV",
+      "id": "231e63ba3a5b497db1cfe3d63e15ee24"
+    }
+  ],
+  // Cron 一律使用 UTC。Phase 2 改由 VPS 抓取時，把 crons 設成 [] 再 deploy。
+  "triggers": {
+    "crons": ["8,23,38,53 * * * *"]
+  },
+  "limits": {
+    "cpu_ms": 30000
+  },
+  "vars": {
+    "INGEST_MODE": "cron"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "head_sampling_rate": 1
+    }
+  }
+}
